@@ -190,6 +190,10 @@
               <Dimension value="[64, 26]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="frmFechaInicioFocusGained"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="frmFechaInicioActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JFormattedTextField" name="frmFechaFinal">
           <Properties>
@@ -200,6 +204,9 @@
               <Dimension value="[64, 26]"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="focusGained" listener="java.awt.event.FocusListener" parameters="java.awt.event.FocusEvent" handler="frmFechaFinalFocusGained"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>

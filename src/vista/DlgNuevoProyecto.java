@@ -6,6 +6,7 @@ package vista;
 
 import Datos.AlmacenamientoProyectos;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
 import logica.Proyectos;
 import logica.Puestos;
@@ -98,9 +99,24 @@ public class DlgNuevoProyecto extends javax.swing.JDialog {
 
         frmFechaInicio.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(new java.text.SimpleDateFormat("dd/MM/yyyy"))));
         frmFechaInicio.setPreferredSize(new java.awt.Dimension(64, 26));
+        frmFechaInicio.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                frmFechaInicioFocusGained(evt);
+            }
+        });
+        frmFechaInicio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                frmFechaInicioActionPerformed(evt);
+            }
+        });
 
         frmFechaFinal.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.DateFormatter(new java.text.SimpleDateFormat("dd/MM/yyyy"))));
         frmFechaFinal.setPreferredSize(new java.awt.Dimension(64, 26));
+        frmFechaFinal.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                frmFechaFinalFocusGained(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -224,13 +240,17 @@ public class DlgNuevoProyecto extends javax.swing.JDialog {
                 || frmFechaFinal.getText().isBlank() || txtDuracion.getText().isBlank()) {
 
             JOptionPane.showMessageDialog(this, "Hay campos vacíos");
+        } else if (!listaProyectos.idUnico(Integer.parseInt(txtId.getText()))) {
+            JOptionPane.showMessageDialog(this, "ID ingresado ya registrado, intente Nuevamente", "ERROR", 2);
         } else {
+
             //Agregar try/catch
             try {
                 proyecto.setIdProyecto(Integer.parseInt(txtId.getText()));
                 proyecto.setNomProyecto(txtNombre.getText());
-                proyecto.setFechInicio(LocalDate.parse(frmFechaInicio.getText()));
-                proyecto.setFechFin(LocalDate.parse(frmFechaFinal.getText()));
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                proyecto.setFechInicio(LocalDate.parse(frmFechaInicio.getText(), formatter));
+                proyecto.setFechFin(LocalDate.parse(frmFechaFinal.getText(), formatter));
                 proyecto.setDuracionDias(Integer.parseInt(txtDuracion.getText()));
 
                 switch (this.getTitle()) {
@@ -239,7 +259,7 @@ public class DlgNuevoProyecto extends javax.swing.JDialog {
                         JOptionPane.showMessageDialog(this, "Proyecto agregado con éxito");
                         this.dispose();
                     }
-                    case "Editar Puesto" -> {
+                    case "Editar Proyecto" -> {
                         listaProyectos.editarProyecto(pos, proyecto);
                         JOptionPane.showMessageDialog(this, "Proyecto editado con éxito");
                         this.dispose();
@@ -254,7 +274,7 @@ public class DlgNuevoProyecto extends javax.swing.JDialog {
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void formWindowActivated(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowActivated
-        if (this.getTitle().equals("Editar Puesto")) {
+        if (this.getTitle().equals("Editar Proyecto")) {
             txtId.setText(String.valueOf(proyecto.getIdProyecto()));
             txtId.setEnabled(false);
             txtNombre.setText(proyecto.getNomProyecto());
@@ -268,6 +288,23 @@ public class DlgNuevoProyecto extends javax.swing.JDialog {
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         this.dispose();
     }//GEN-LAST:event_btnCancelarActionPerformed
+
+    private void frmFechaInicioFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_frmFechaInicioFocusGained
+        if (frmFechaInicio.getText().equals("(yyyy/MM/dd)")) {
+            frmFechaInicio.setText("");
+        }
+
+    }//GEN-LAST:event_frmFechaInicioFocusGained
+
+    private void frmFechaFinalFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_frmFechaFinalFocusGained
+        if (frmFechaInicio.getText().equals("(yyyy/MM/dd)")) {
+            frmFechaInicio.setText("");
+        }
+    }//GEN-LAST:event_frmFechaFinalFocusGained
+
+    private void frmFechaInicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_frmFechaInicioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_frmFechaInicioActionPerformed
 
     /**
      * @param args the command line arguments

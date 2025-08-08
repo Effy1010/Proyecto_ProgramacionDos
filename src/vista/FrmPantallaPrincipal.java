@@ -4,7 +4,7 @@
  */
 package vista;
 
-
+import Datos.AlmacenamientoProyectos;
 import java.awt.Image;
 import java.awt.Toolkit;
 
@@ -16,6 +16,8 @@ import java.awt.Toolkit;
  */
 public class FrmPantallaPrincipal extends javax.swing.JFrame {
 
+    AlmacenamientoProyectos listaProyectos = new AlmacenamientoProyectos();
+
     /**
      * Creates new form FrmPantallaPrincipal
      */
@@ -24,24 +26,15 @@ public class FrmPantallaPrincipal extends javax.swing.JFrame {
         setTitle("DigiSoft");
         setIconImage(getIconImage());
         setLocationRelativeTo(null);
-        
-        
-        
-        
-        
-    
 
-        
     }
-    
-            @Override
+
+    @Override
     public final Image getIconImage() {
         Image retValue = Toolkit.getDefaultToolkit().
                 getImage(getClass().getResource("/img/icon.png"));
         return retValue;
     }
-    
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -58,7 +51,7 @@ public class FrmPantallaPrincipal extends javax.swing.JFrame {
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
+        btnGestionProyectos = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         jMenu2 = new javax.swing.JMenu();
@@ -127,15 +120,20 @@ public class FrmPantallaPrincipal extends javax.swing.JFrame {
             }
         });
 
-        jButton6.setBackground(new java.awt.Color(51, 153, 255));
-        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton6.setForeground(javax.swing.UIManager.getDefaults().getColor("Actions.Yellow"));
-        jButton6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/gestionProyectos.png"))); // NOI18N
-        jButton6.setText("Gestión Proyectos");
-        jButton6.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        jButton6.setBorderPainted(false);
-        jButton6.setMaximumSize(new java.awt.Dimension(300, 100));
-        jButton6.setMinimumSize(new java.awt.Dimension(300, 100));
+        btnGestionProyectos.setBackground(new java.awt.Color(51, 153, 255));
+        btnGestionProyectos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnGestionProyectos.setForeground(javax.swing.UIManager.getDefaults().getColor("Actions.Yellow"));
+        btnGestionProyectos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/gestionProyectos.png"))); // NOI18N
+        btnGestionProyectos.setText("Gestión Proyectos");
+        btnGestionProyectos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnGestionProyectos.setBorderPainted(false);
+        btnGestionProyectos.setMaximumSize(new java.awt.Dimension(300, 100));
+        btnGestionProyectos.setMinimumSize(new java.awt.Dimension(300, 100));
+        btnGestionProyectos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGestionProyectosActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -149,7 +147,7 @@ public class FrmPantallaPrincipal extends javax.swing.JFrame {
                     .addComponent(jButton4, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jButton6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnGestionProyectos, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jButton3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE))
                 .addGap(17, 17, 17))
@@ -160,7 +158,7 @@ public class FrmPantallaPrincipal extends javax.swing.JFrame {
                 .addGap(21, 21, 21)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnGestionProyectos, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(28, 28, 28)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -202,6 +200,15 @@ public class FrmPantallaPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    private void btnGestionProyectosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGestionProyectosActionPerformed
+        DlgGestionProyectos winProyectos = new DlgGestionProyectos(this, false, listaProyectos);
+        winProyectos.setLocationRelativeTo(null);
+        winProyectos.setTitle("Gestion de Proyectos");
+        winProyectos.setVisible(true);
+
+        this.listaProyectos = winProyectos.listaProyectos;
+    }//GEN-LAST:event_btnGestionProyectosActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -238,12 +245,12 @@ public class FrmPantallaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnGestionProyectos;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
-    private javax.swing.JButton jButton6;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
