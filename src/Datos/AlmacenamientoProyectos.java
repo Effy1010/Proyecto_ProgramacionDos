@@ -28,18 +28,18 @@ public class AlmacenamientoProyectos {
     }
 
     //Métodos del CRUD
-    public void insertarPuesto(Proyectos proyect) {
+    public void insertarProyecto(Proyectos proyect) {
         if (this.listaProyectos != null) {
             this.listaProyectos.add(proyect);
         }
     }
 
-    public void editarPuesto(int index, Proyectos newProyect) {
+    public void editarProyecto(int index, Proyectos newProyect) {
         this.listaProyectos.set(index, newProyect);
 
     }
 
-    public boolean eliminarPuesto(Proyectos proyect) {
+    public boolean eliminarProyecto(Proyectos proyect) {
         if (this.listaProyectos.contains(proyect)) {
             this.listaProyectos.remove(proyect);
             return true;

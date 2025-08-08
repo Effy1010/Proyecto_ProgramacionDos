@@ -28,18 +28,18 @@ public class AlmacenamientoTareas {
     }
 
     //Métodos del CRUD
-    public void insertarPuesto(TareasDeProyecto tarea) {
+    public void insertarTarea(TareasDeProyecto tarea) {
         if (this.listaTareas != null) {
             this.listaTareas.add(tarea);
         }
     }
 
-    public void editarPuesto(int index, TareasDeProyecto newTarea) {
+    public void editarTarea(int index, TareasDeProyecto newTarea) {
         this.listaTareas.set(index, newTarea);
 
     }
 
-    public boolean eliminarPuesto(TareasDeProyecto colab) {
+    public boolean eliminarTarea(TareasDeProyecto colab) {
         if (this.listaTareas.contains(colab)) {
             this.listaTareas.remove(colab);
             return true;

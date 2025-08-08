@@ -28,18 +28,18 @@ public class AlmacenamientoColaboradores {
     }
 
     //Métodos del CRUD
-    public void insertarPuesto(Colaborador colab) {
+    public void insertarColaborador(Colaborador colab) {
         if (this.listaColab != null) {
             this.listaColab.add(colab);
         }
     }
 
-    public void editarPuesto(int index, Colaborador newColab) {
+    public void editarColaborador(int index, Colaborador newColab) {
         this.listaColab.set(index, newColab);
 
     }
 
-    public boolean eliminarPuesto(Colaborador colab) {
+    public boolean eliminarColaborador(Colaborador colab) {
         if (this.listaColab.contains(colab)) {
             this.listaColab.remove(colab);
             return true;
