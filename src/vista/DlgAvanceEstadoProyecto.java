@@ -4,8 +4,6 @@
  */
 package vista;
 
-import Datos.AlmacenamientoProyectos;
-import Logica.TareasDeProyecto;
 import java.awt.Component;
 import java.util.List;
 import javax.swing.*;
