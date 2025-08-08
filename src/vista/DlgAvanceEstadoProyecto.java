@@ -24,7 +24,7 @@ public class DlgAvanceEstadoProyecto extends javax.swing.JDialog {
     }
 
     private void cargarProyectos() {
-        listaProyectos = AlmacenamientoProyectos.getListaProyectos();
+//        listaProyectos = AlmacenamientoProyectos.getListaProyectos();
 
         DefaultTableModel modelo = new DefaultTableModel(new String[]{
             "Nombre Proyecto", "Estado", "Porcentaje", "Avance"
