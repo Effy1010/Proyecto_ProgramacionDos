@@ -1,22 +1,22 @@
-
 package logica;
 
 import java.time.LocalDate;
+
 /**
  *
  * @author amate
  */
 public class TareasDeProyecto {
-    
+
     private int idTarea;
-    private int idProyecto;       
+    private int idProyecto;
     private String nomTarea;
-    private int idColaborador;    
+    private int idColaborador;
     private LocalDate fechInicio;
     private LocalDate fechFin;
-    private int duracion;        
+    private int duracion;
     private String estado;
-    private int porcAvance; 
+    private int porcAvance;
 
     public TareasDeProyecto(int idTarea, int idProyecto, String nomTarea, int idColaborador, LocalDate fechInicio, LocalDate fechFin, int duracion, String estado, int porcAvance) {
         this.idTarea = idTarea;
@@ -29,8 +29,8 @@ public class TareasDeProyecto {
         this.estado = estado;
         this.porcAvance = porcAvance;
     }
-    
-        public TareasDeProyecto() {
+
+    public TareasDeProyecto() {
         this.idTarea = 0;
         this.idProyecto = 0;
         this.nomTarea = "";
@@ -41,7 +41,6 @@ public class TareasDeProyecto {
         this.estado = "";
         this.porcAvance = 0;
     }
-
 
     public int getIdTarea() {
         return idTarea;
@@ -114,18 +113,21 @@ public class TareasDeProyecto {
     public void setPorcAvance(int porcAvance) {
         this.porcAvance = porcAvance;
     }
-    
-    public void calcPorcTarea (){
-        
-    }
-        switch  {
-        case Iniciada -> this.porcAvance = 25;
-        case En ejecucion -> this.porcAvance = 50;
-        case Revision -> this.porcAvance = 75;
-        case Finalizada -> this.porcAvance = 100;
-        default -> this.porcAvance = 0; 
 
-    }
-          
-    
+    public void calcPorcTarea() {
+        switch (this.estado) {
+            case "Iniciada" ->
+                this.porcAvance = 25;
+            case "En ejecucion" ->
+                this.porcAvance = 50;
+            case "Revision" ->
+                this.porcAvance = 75;
+            case "Finalizada" ->
+                this.porcAvance = 100;
+            default ->
+                this.porcAvance = 0;
 
+        }
+    }
+
+}
